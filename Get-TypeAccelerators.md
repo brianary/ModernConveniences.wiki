@@ -1,7 +1,7 @@
 ---
 external help file: ModernConveniences-help.xml
 Module Name: ModernConveniences
-online version: https://docs.microsoft.com/dotnet/api/system.security.cryptography.rngcryptoserviceprovider
+online version: https://learn.microsoft.com/dotnet/api/system.management.automation.language.token
 schema: 2.0.0
 ---
 
