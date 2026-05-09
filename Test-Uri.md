@@ -12,8 +12,33 @@ Determines whether a string is a valid URI.
 
 ## SYNTAX
 
+### __AllParameterSets (Default)
 ```
 Test-Uri [-InputObject] <String> [[-UriKind] <UriKind>] [-ProgressAction <ActionPreference>]
+ [<CommonParameters>]
+```
+
+### IsDefaultPort
+```
+Test-Uri [-InputObject] <String> [[-UriKind] <UriKind>] [-IsDefaultPort] [-ProgressAction <ActionPreference>]
+ [<CommonParameters>]
+```
+
+### IsFile
+```
+Test-Uri [-InputObject] <String> [[-UriKind] <UriKind>] [-IsFile] [-ProgressAction <ActionPreference>]
+ [<CommonParameters>]
+```
+
+### IsLoopback
+```
+Test-Uri [-InputObject] <String> [[-UriKind] <UriKind>] [-IsLoopback] [-ProgressAction <ActionPreference>]
+ [<CommonParameters>]
+```
+
+### IsUnc
+```
+Test-Uri [-InputObject] <String> [[-UriKind] <UriKind>] [-IsUnc] [-ProgressAction <ActionPreference>]
  [<CommonParameters>]
 ```
 
@@ -35,6 +60,13 @@ Test-Uri 0
 ```
 
 False
+
+### EXAMPLE 3
+```
+Test-Uri https://webcoder.info/wps-to-psc.html -IsDefaultPort
+```
+
+True
 
 ## PARAMETERS
 
@@ -65,6 +97,66 @@ Accepted values: RelativeOrAbsolute, Absolute, Relative
 Required: False
 Position: 2
 Default value: Absolute
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -IsDefaultPort
+Indicates $true should be returned if the URI specifies a default port, $false otherwise.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: IsDefaultPort
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -IsFile
+Indicates $true should be returned if the URI is a file: URI, $false otherwise.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: IsFile
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -IsLoopback
+Indicates $true should be returned if the URI references the localhost, $false otherwise.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: IsLoopback
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -IsUnc
+Indicates $true should be returned if the URI is a UNC path, $false otherwise.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: IsUnc
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

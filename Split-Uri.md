@@ -42,31 +42,6 @@ Split-Uri [-Uri] <Uri> [-Filename <String>] [-ProgressAction <ActionPreference>]
 Split-Uri [-Uri] <Uri> [-HostNameType] [-ProgressAction <ActionPreference>] [<CommonParameters>]
 ```
 
-### IsAbsoluteUri
-```
-Split-Uri [-Uri] <Uri> [-IsAbsoluteUri] [-ProgressAction <ActionPreference>] [<CommonParameters>]
-```
-
-### IsDefaultPort
-```
-Split-Uri [-Uri] <Uri> [-IsDefaultPort] [-ProgressAction <ActionPreference>] [<CommonParameters>]
-```
-
-### IsFile
-```
-Split-Uri [-Uri] <Uri> [-IsFile] [-ProgressAction <ActionPreference>] [<CommonParameters>]
-```
-
-### IsLoopback
-```
-Split-Uri [-Uri] <Uri> [-IsLoopback] [-ProgressAction <ActionPreference>] [<CommonParameters>]
-```
-
-### IsUnc
-```
-Split-Uri [-Uri] <Uri> [-IsUnc] [-ProgressAction <ActionPreference>] [<CommonParameters>]
-```
-
 ### Leaf
 ```
 Split-Uri [-Uri] <Uri> [-Leaf] [-ProgressAction <ActionPreference>] [<CommonParameters>]
@@ -146,19 +121,12 @@ wps-to-psc.html
 
 ### EXAMPLE 2
 ```
-Split-Uri https://webcoder.info/wps-to-psc.html -IsAbsoluteUri
-```
-
-True
-
-### EXAMPLE 3
-```
 Split-Uri https://webcoder.info/wps-to-psc.html -Authority
 ```
 
 webcoder.info
 
-### EXAMPLE 4
+### EXAMPLE 3
 ```
 Split-Uri 'http://example.net/q?one=something&one=another%20thing&two=second' -QueryAsDictionary
 ```
@@ -267,81 +235,6 @@ Indicates the type of the hostname of the URI should be returned: Basic, Dns, IP
 ```yaml
 Type: SwitchParameter
 Parameter Sets: HostNameType
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -IsAbsoluteUri
-Indicates $true should be returned if the URI is absolute, $false otherwise.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: IsAbsoluteUri
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -IsDefaultPort
-Indicates $true should be returned if the URI specifies a default port, $false otherwise.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: IsDefaultPort
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -IsFile
-Indicates $true should be returned if the URI is a file: URI, $false otherwise.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: IsFile
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -IsLoopback
-Indicates $true should be returned if the URI references the localhost, $false otherwise.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: IsLoopback
-Aliases:
-
-Required: False
-Position: Named
-Default value: False
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -IsUnc
-Indicates $true should be returned if the URI is a UNC path, $false otherwise.
-
-```yaml
-Type: SwitchParameter
-Parameter Sets: IsUnc
 Aliases:
 
 Required: False
@@ -570,7 +463,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## OUTPUTS
 
 ### System.String for various URI parts that are extracted (usually), or
-### System.Boolean for various tests of the URI parts, or
 ### System.Int32 to identify the port number if requsted, or
 ### System.UriHostNameType to identify the type of hostname if requested, or
 ### System.Collections.Hashtable containing the querystring name and value pairs if requested, or
