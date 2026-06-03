@@ -1,16 +1,28 @@
 ---
 external help file: ModernConveniences-help.xml
 Module Name: ModernConveniences
-online version: https://en.wikipedia.org/wiki/Unix_time
+online version: https://learn.microsoft.com/dotnet/api/system.collections.generic.hashset-1
 schema: 2.0.0
 ---
 
 # ConvertTo-Hashset
 
 ## SYNOPSIS
-Returns a valid and safe filename from a given string.
+Reduces a collection to unique items that can be used for mathematical set operations.
 
 ## SYNTAX
+
+### FromCollection
+```
+ConvertTo-Hashset [-FromCollection] <IEnumerable> [-CaseInsensitive] [-ProgressAction <ActionPreference>]
+ [<CommonParameters>]
+```
+
+### InputObject
+```
+ConvertTo-Hashset [-InputObject <Object>] [-CaseInsensitive] [-ProgressAction <ActionPreference>]
+ [<CommonParameters>]
+```
 
 ## DESCRIPTION
 {{ Fill in the Description }}
@@ -19,36 +31,94 @@ Returns a valid and safe filename from a given string.
 
 ### EXAMPLE 1
 ```
-'app*.log' |ConvertTo-FileName
+ConvertTo-Hashset -FromCollection @(1,2,6,2)
 ```
 
-app_.log
+1
+2
+6
 
 ### EXAMPLE 2
 ```
-' |ConvertTo-FileName -CurrentPlatformOnly
+$set = Get-Values |ConvertTo-Hashset
 ```
 
-one_two-_three_
-
-### EXAMPLE 3
-```
-'app-${value}.config' |ConvertTo-FileName Ascii -ExcludeChars '%','$','{','}','`'
-```
-
-app-_value_.config
+Returns a hashset of values from the pipeline.
 
 ## PARAMETERS
+
+### -FromCollection
+A collection to build a HashSet from.
+
+```yaml
+Type: IEnumerable
+Parameter Sets: FromCollection
+Aliases:
+
+Required: True
+Position: 1
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -InputObject
+Values from pipeline to build a HashSet from.
+
+```yaml
+Type: Object
+Parameter Sets: InputObject
+Aliases:
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: True (ByValue)
+Accept wildcard characters: False
+```
+
+### -CaseInsensitive
+Specifies that strings in the set will be compared ignoring case.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -ProgressAction
+{{ Fill ProgressAction Description }}
+
+```yaml
+Type: ActionPreference
+Parameter Sets: (All)
+Aliases: proga
+
+Required: False
+Position: Named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
 
 ### CommonParameters
 This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable, -InformationAction, -InformationVariable, -OutVariable, -OutBuffer, -PipelineVariable, -Verbose, -WarningAction, and -WarningVariable. For more information, see [about_CommonParameters](http://go.microsoft.com/fwlink/?LinkID=113216).
 
 ## INPUTS
 
-### System.String containing a filename that may contain invalid characters.
+### Values to add to the HashSet.
 ## OUTPUTS
 
-### System.String containing a filename without any invalid characters.
+### System.Collections.Generic.HashSet`1
 ## NOTES
 
 ## RELATED LINKS
+
+[https://learn.microsoft.com/dotnet/api/system.collections.generic.hashset-1](https://learn.microsoft.com/dotnet/api/system.collections.generic.hashset-1)
+
