@@ -13,8 +13,8 @@ Removes a value that would have been used for a parameter if none was specified,
 ## SYNTAX
 
 ```
-Remove-ParameterDefault [-CommandName] <String> [-ParameterName] <String> [-Scope <String>]
- [-ProgressAction <ActionPreference>] [<CommonParameters>]
+Remove-ParameterDefault [-CommandName] <String> [-ParameterName] <String> [-SessionState <SessionState>]
+ [-Global] [-ProgressAction <ActionPreference>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -69,17 +69,32 @@ Accept pipeline input: True (ByPropertyName)
 Accept wildcard characters: False
 ```
 
-### -Scope
-The scope of this default.
+### -SessionState
+The SessionState object to use to access the variables.
 
 ```yaml
-Type: String
+Type: SessionState
 Parameter Sets: (All)
 Aliases:
 
 Required: False
 Position: Named
-Default value: Local
+Default value: $ExecutionContext.SessionState.Module.GetVariableFromCallersModule('PSCmdlet')?.Value?.SessionState
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Global
+Affects the global parameter defaults.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

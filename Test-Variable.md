@@ -13,7 +13,8 @@ Indicates whether a variable has been defined.
 ## SYNTAX
 
 ```
-Test-Variable [-Name] <String> [[-Scope] <String>] [-ProgressAction <ActionPreference>] [<CommonParameters>]
+Test-Variable [-Name] <String> [-SessionState <SessionState>] [-ProgressAction <ActionPreference>]
+ [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -86,17 +87,17 @@ Accept pipeline input: True (ByValue)
 Accept wildcard characters: False
 ```
 
-### -Scope
-The scope of the variable to test, Global, Local, Script, or the number of a calling parent context.
+### -SessionState
+The SessionState object to use to access the variables.
 
 ```yaml
-Type: String
+Type: SessionState
 Parameter Sets: (All)
 Aliases:
 
 Required: False
-Position: 2
-Default value: None
+Position: Named
+Default value: $ExecutionContext.SessionState.Module.GetVariableFromCallersModule('PSCmdlet')?.Value?.SessionState
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

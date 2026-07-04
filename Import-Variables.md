@@ -1,7 +1,7 @@
 ---
 external help file: ModernConveniences-help.xml
 Module Name: ModernConveniences
-online version:
+online version: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_scopes#modules
 schema: 2.0.0
 ---
 
@@ -13,8 +13,8 @@ Creates local variables from a data row or dictionary (hashtable).
 ## SYNTAX
 
 ```
-Import-Variables [-InputObject] <PSObject> [-MemberType <PSMemberTypes>] [-Scope <String>] [-Private]
- [-ProgressAction <ActionPreference>] [<CommonParameters>]
+Import-Variables [-InputObject] <PSObject> [-MemberType <PSMemberTypes>] [-SessionState <SessionState>]
+ [-Global] [-Private] [-ProgressAction <ActionPreference>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -38,14 +38,7 @@ Copies field values into $ProductID, $Name, and $ListPrice.
 
 ### EXAMPLE 3
 ```
-.*?\\)(?<ComExe>[^\\]+$)'){Import-Variables $Matches -Verbose}
-```
-
-Sets $ComPath and $ComExe from the regex captures if the regex matches.
-
-### EXAMPLE 4
-```
-Invoke-RestMethod https://api.github.com/ |Import-Variables ; Invoke-RestMethod $emojis_url
+Invoke-RestMethod https://api.github.com/ |Import-Variables -Global ; Invoke-RestMethod $emojis_url
 ```
 
 Sets variables from the fields returned by the web service: $current_user_url, $emojis_url, &c.
@@ -86,17 +79,32 @@ Accept pipeline input: False
 Accept wildcard characters: False
 ```
 
-### -Scope
-The scope of the variables to create.
+### -SessionState
+The SessionState object to use to import the variables.
 
 ```yaml
-Type: String
+Type: SessionState
 Parameter Sets: (All)
 Aliases:
 
 Required: False
 Position: Named
-Default value: Local
+Default value: $ExecutionContext.SessionState.Module.GetVariableFromCallersModule('PSCmdlet')?.Value?.SessionState
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Global
+Specifies to create the variables within the global scope.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -144,3 +152,16 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
+[https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_scopes#modules](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_scopes#modules)
+
+[https://github.com/PowerShell/PowerShell/issues/27614](https://github.com/PowerShell/PowerShell/issues/27614)
+
+[https://learn.microsoft.com/dotnet/api/system.management.automation.engineintrinsics](https://learn.microsoft.com/dotnet/api/system.management.automation.engineintrinsics)
+
+[https://learn.microsoft.com/dotnet/api/system.management.automation.pscmdlet](https://learn.microsoft.com/dotnet/api/system.management.automation.pscmdlet)
+
+[https://learn.microsoft.com/dotnet/api/system.management.automation.sessionstate](https://learn.microsoft.com/dotnet/api/system.management.automation.sessionstate)
+
+[https://learn.microsoft.com/dotnet/api/system.management.automation.psvariableintrinsics.set](https://learn.microsoft.com/dotnet/api/system.management.automation.psvariableintrinsics.set)
+

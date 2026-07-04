@@ -18,7 +18,7 @@ Add-DynamicParam [-Name] <String> [[-Type] <Type>] [-Position <Int32>] [-Paramet
  [-ValidatePattern <String>] [-ValidateRange <Int32[]>] [-ValidateScript <ScriptBlock>]
  [-ValidateSet <Object[]>] [-NotNull] [-NotNullOrEmpty] [-TrustedData] [-UserDrive] [-Mandatory]
  [-ValueFromPipeline] [-ValueFromPipelineByPropertyName] [-ValueFromRemainingArguments]
- [-ProgressAction <ActionPreference>] [<CommonParameters>]
+ [-SessionState <SessionState>] [-ProgressAction <ActionPreference>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -334,6 +334,21 @@ Aliases: RemainingArgs
 Required: False
 Position: Named
 Default value: False
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SessionState
+The SessionState object to use to access the variables.
+
+```yaml
+Type: SessionState
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: $ExecutionContext.SessionState.Module.GetVariableFromCallersModule('PSCmdlet')?.Value?.SessionState
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

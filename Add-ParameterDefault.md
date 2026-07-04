@@ -13,8 +13,8 @@ Appends or creates a value to use for the specified cmdlet parameter to use when
 ## SYNTAX
 
 ```
-Add-ParameterDefault [-CommandName] <String> [-ParameterName] <String> [-Value] <Object> [-Scope <String>]
- [-ProgressAction <ActionPreference>] [<CommonParameters>]
+Add-ParameterDefault [-CommandName] <String> [-ParameterName] <String> [-Value] <Object>
+ [-SessionState <SessionState>] [-Global] [-ProgressAction <ActionPreference>] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -84,17 +84,32 @@ Accept pipeline input: True (ByValue)
 Accept wildcard characters: False
 ```
 
-### -Scope
-The scope of this default.
+### -SessionState
+The SessionState object to use to access the variables.
 
 ```yaml
-Type: String
+Type: SessionState
 Parameter Sets: (All)
 Aliases:
 
 Required: False
 Position: Named
-Default value: Local
+Default value: $ExecutionContext.SessionState.Module.GetVariableFromCallersModule('PSCmdlet')?.Value?.SessionState
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -Global
+Affects the global parameter defaults.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: (All)
+Aliases:
+
+Required: False
+Position: Named
+Default value: False
 Accept pipeline input: False
 Accept wildcard characters: False
 ```

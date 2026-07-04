@@ -1,7 +1,7 @@
 ---
 external help file: ModernConveniences-help.xml
 Module Name: ModernConveniences
-online version:
+online version: https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_scopes#modules
 schema: 2.0.0
 ---
 

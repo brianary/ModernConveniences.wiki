@@ -105,9 +105,5 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 [https://en.wikipedia.org/wiki/ISO_8601#Durations](https://en.wikipedia.org/wiki/ISO_8601#Durations)
 
-[Import-Variables]()
-
-[Test-Variable]()
-
 [Stop-ThrowError]()
 
