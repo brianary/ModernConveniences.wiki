@@ -14,7 +14,7 @@ Updates markdown content to replace level 1 & 2 ATX headers to Setext headers.
 
 ### Path
 ```
-Repair-MarkdownHeaders [-Path] <String> [[-Encoding] <String>] [-Style <String>] [-NewLine <String>]
+Repair-MarkdownHeaders [-Path] <String> [-Style <String>] [-NewLine <String>]
  [-ProgressAction <ActionPreference>] [<CommonParameters>]
 ```
 
@@ -56,21 +56,6 @@ Aliases:
 Required: True
 Position: 1
 Default value: None
-Accept pipeline input: False
-Accept wildcard characters: False
-```
-
-### -Encoding
-The text encoding to use when converting text to binary data.
-
-```yaml
-Type: String
-Parameter Sets: Path
-Aliases:
-
-Required: False
-Position: 2
-Default value: Utf8
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
