@@ -35,10 +35,12 @@ Detextive  CurrentUser
 Get-ModuleScope Pester
 ```
 
-ModuleName Scope
----------- -----
-Pester     CurrentUser
-Pester     AllUsers
+ModuleName      Version Scope      	 Source
+----------      ------- -----      	 ------
+Pester          6.0.0   CurrentUser	 PSGallery
+platyPS         0.14.2  CurrentUser	 PSGallery
+powershell-yaml 0.4.12  CurrentUser	 PSGallery
+PSReadLine      2.4.5   AllUsers
 
 ## PARAMETERS
 
