@@ -26,10 +26,10 @@ Get-OutdatedModules [-ProgressAction <ActionPreference>] [<CommonParameters>]
 Get-OutdatedModules
 ```
 
-Name       Scope       Source    CurrentVersion AvailableVersion
-----       -----       ------    -------------- ----------------
-Pester     CurrentUser PSGallery 6.0.0          6.0.1
-SelectHtml CurrentUser PSGallery 1.0.15         1.1.16
+Name       Scope       Source    CurrentVersion AvailableVersion Repository
+----       -----       ------    -------------- ---------------- ----------
+Pester     CurrentUser PSGallery 6.0.0          6.0.1            PSGallery
+SelectHtml CurrentUser PSGallery 1.0.15         1.1.16           PSGallery
 
 ## PARAMETERS
 
